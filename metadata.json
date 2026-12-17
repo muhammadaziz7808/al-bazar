@@ -1,0 +1,6 @@
+{
+  "name": "Mahalla Katalogi",
+  "description": "O'zbekiston mahallalari, hunarmandlar va mahalliy bizneslar uchun halol va qulay katalog (Andijon va Buloqboshi).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
