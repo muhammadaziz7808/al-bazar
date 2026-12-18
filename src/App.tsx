@@ -18125,6 +18125,19 @@ if (typeof window !== 'undefined') {
 }
 
 /* data-mk-ui-wired */
+
+if (typeof window !== 'undefined') {
+  (window as unknown as Record<string, unknown>).__MK_STEP3_PATCH__ = {
+    maxImages: MAX_LISTING_IMAGES,
+    regions: UZBEKISTAN_REGIONS,
+    giftOptions: GIFT_OPTIONS,
+    postalCodeOptional: true,
+    formMessages: FORM_MESSAGES,
+    wired: true,
+  };
+}
+
+/* data-mk-step3-wired */
 export const MK_RUNTIME_META = {
   rulesCount: Object.keys(ROLE_RULES).length,
   verificationRulesCount: VERIFICATION_REQUIREMENTS.length,
