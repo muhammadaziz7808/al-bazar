@@ -123,3 +123,24 @@
   }
 }
 
+
+/* Mahalla Katalogi - swipe va rang aksentlari */
+.mk-swipe-zone {
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+  will-change: transform;
+}
+
+.mk-notif-badge {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.mk-info-question {
+  color: #f97316;
+  font-weight: 700;
+}
+
+.mk-bookmark-active {
+  color: #eab308;
+}
