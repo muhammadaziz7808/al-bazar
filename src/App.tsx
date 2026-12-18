@@ -129,7 +129,7 @@ import {
 } from 'lucide-react';
 
 type Lang = 'uz_lat' | 'uz_cyr' | 'ru';
-type ScreenMode = 'light' | 'dark';
+type ScreenMode = 'light' | 'dark' | 'solar';
 type TabId = 'home' | 'search' | 'add' | 'chat' | 'profile';
 type Currency = 'UZS' | 'USD';
 type FeedViewMode = 'compact' | 'medium' | 'full';
