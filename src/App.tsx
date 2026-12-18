@@ -1,4 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ROLE_RULES, VERIFICATION_REQUIREMENTS, normalizeUsername } from './rulesConfig';
+import { UZBEKISTAN_REGIONS, GIFT_OPTIONS, MAX_LISTING_IMAGES, FORM_MESSAGES } from './regionsConfig';
+import { THEME_CONFIG, UI_ACCENTS, SWIPE_RULES } from './uiConfig';
+
 import {
   Apple,
   ArrowLeft,
@@ -18109,3 +18113,16 @@ export default function App() {
     </div>
   );
 }
+
+export const MK_RUNTIME_META = {
+  rulesCount: Object.keys(ROLE_RULES).length,
+  verificationRulesCount: VERIFICATION_REQUIREMENTS.length,
+  regionsCount: UZBEKISTAN_REGIONS.length,
+  giftOptionsCount: GIFT_OPTIONS.length,
+  maxImages: MAX_LISTING_IMAGES,
+  formMessages: FORM_MESSAGES,
+  themeConfig: THEME_CONFIG,
+  uiAccents: UI_ACCENTS,
+  swipeRules: SWIPE_RULES,
+  normalizeUsername,
+} as const;
