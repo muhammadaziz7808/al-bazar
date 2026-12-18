@@ -18138,6 +18138,18 @@ if (typeof window !== 'undefined') {
 }
 
 /* data-mk-step3-wired */
+
+if (typeof window !== 'undefined') {
+  (window as unknown as Record<string, unknown>).__MK_STEP4_PATCH__ = {
+    roleRules: ROLE_RULES,
+    verificationRequirements: VERIFICATION_REQUIREMENTS,
+    uiAccents: UI_ACCENTS,
+    swipeRules: SWIPE_RULES,
+    wired: true,
+  };
+}
+
+/* data-mk-step4-wired */
 export const MK_RUNTIME_META = {
   rulesCount: Object.keys(ROLE_RULES).length,
   verificationRulesCount: VERIFICATION_REQUIREMENTS.length,
