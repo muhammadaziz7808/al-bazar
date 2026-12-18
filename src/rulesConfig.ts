@@ -15,8 +15,8 @@ export const ROLE_RULES: Record<UserRoleKey, RoleRule> = {
   ordinary: {
     id: 'ordinary',
     titleUz: 'Oddiy foydalanuvchi',
-    shortDesc: 'Mahsulot va ustalarni ko‘rish, saqlash, chat va oddiy e’lonlar.',
-    whoCanJoin: 'Barcha jismoniy shaxslar uchun ochiq.',
+    shortDesc: 'Katalog ko‘rish, saqlash, chat va oddiy e’lonlar.',
+    whoCanJoin: 'Barcha foydalanuvchilar uchun ochiq.',
     unlockedFeatures: ['Katalog ko‘rish', 'Saqlanganlar', 'Chat', '24/7 umumiy reklama'],
     lockedFeatures: ['Do‘kon vitrinasi', 'Dilerlik ombori', 'Filiallar tarmog‘i'],
     canUse24x7Ad: true,
@@ -25,17 +25,17 @@ export const ROLE_RULES: Record<UserRoleKey, RoleRule> = {
   seller: {
     id: 'seller',
     titleUz: 'Do‘kon sotuvchisi',
-    shortDesc: 'Shaxsiy do‘kon sahifasi, mahsulotlar va narxlar boshqaruvi.',
-    whoCanJoin: 'Jismoniy do‘koni yoki savdo nuqtasi bor sotuvchilar.',
+    shortDesc: 'Do‘kon sahifasi, mahsulotlar va narxlar boshqaruvi.',
+    whoCanJoin: 'Savdo nuqtasi yoki ustaxonasi bor sotuvchilar.',
     unlockedFeatures: ['Do‘kon vitrinasi', 'Narxlar ro‘yxati', 'Buyurtma so‘rovlari', '24/7 umumiy reklama'],
-    lockedFeatures: ['Rasmiy brend tarmog‘i'],
+    lockedFeatures: ['Asosiy brend egaligi'],
     canUse24x7Ad: true,
     uniqueDisplayName: false,
   },
   dealer: {
     id: 'dealer',
     titleUz: 'Rasmiy Diler',
-    shortDesc: 'Brend mahsulotlarini rasmiy sotish va ombor/filial ko‘rsatish.',
+    shortDesc: 'Brend mahsulotlarini rasmiy sotish, ombor va hududlar.',
     whoCanJoin: 'Ishlab chiqaruvchi yoki brend bilan shartnomasi bor dilerlar.',
     unlockedFeatures: ['Dilerlik maqomi', 'Ombor va hududlar', '24/7 umumiy reklama'],
     lockedFeatures: ['Asosiy brend egaligi'],
@@ -45,7 +45,7 @@ export const ROLE_RULES: Record<UserRoleKey, RoleRule> = {
   brand: {
     id: 'brand',
     titleUz: 'Asosiy Brend / Jamoa',
-    shortDesc: 'Takrorlanmas brend nomi, barcha filiallar va dilerlar boshqaruvi.',
+    shortDesc: 'Takrorlanmas brend nomi, filiallar va dilerlar boshqaruvi.',
     whoCanJoin: 'Rasmiy ro‘yxatdan o‘tgan brendlar va yirik ishlab chiqaruvchilar.',
     unlockedFeatures: ['Unikal brend nomi', 'Filiallar va dilerlar', 'Brend himoyasi', '24/7 umumiy reklama'],
     lockedFeatures: [],
@@ -56,9 +56,9 @@ export const ROLE_RULES: Record<UserRoleKey, RoleRule> = {
 
 export const VERIFICATION_REQUIREMENTS = [
   'Telefon raqami va elektron pochta tasdiqlangan bo‘lishi kerak.',
-  'Haqiqiy manzil (viloyat, tuman va mo‘ljal) kiritilgan bo‘lishi shart.',
-  'Sotuvchi, Diler va Brend uchun faoliyat turi yoki mahsulotlar haqiqiyligi tekshiriladi.',
-  'Shartlardan bittasi bajarilmasa, rasmiy galichka (tasdiqlash belgisi) berilmaydi.',
+  'Viloyat, tuman va mo‘ljal aniq ko‘rsatilgan bo‘lishi shart.',
+  'Sotuvchi, Diler va Brend uchun faoliyat yo‘nalishi va mahsulotlar tekshiriladi.',
+  'Shartlardan biri bajarilmasa, rasmiy galichka berilmaydi.',
 ];
 
 export function normalizeUsername(raw: string): string {
