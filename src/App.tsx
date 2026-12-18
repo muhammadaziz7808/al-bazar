@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ROLE_RULES, VERIFICATION_REQUIREMENTS, normalizeUsername } from './rulesConfig';
-import { UZBEKISTAN_REGIONS, GIFT_OPTIONS, MAX_LISTING_IMAGES, FORM_MESSAGES } from './regionsConfig';
+import { UZBEKISTAN_REGIONS as MK_REGIONS, GIFT_OPTIONS, MAX_LISTING_IMAGES, FORM_MESSAGES } from './regionsConfig';
 import { THEME_CONFIG, UI_ACCENTS, SWIPE_RULES } from './uiConfig';
 
 import {
@@ -3687,7 +3687,7 @@ export default function App() {
   });
   const [screenMode, setScreenMode] = useState<ScreenMode>(() => {
     const saved = safeStorageGet('mk_screen_mode') as ScreenMode | null;
-    return saved === 'light' || saved === 'solar' || saved === 'dark' ? saved : 'light';
+    return saved === 'light' || saved === 'dark' ? saved : 'light';
   });
 
   const [listings, setListings] = useState<ListingItem[]>(() => {
@@ -7388,27 +7388,7 @@ export default function App() {
   );
 
   const theme = useMemo(() => {
-    if (screenMode === 'solar') {
-      return {
-        pageBg: 'bg-[#FEF9EE] text-slate-950',
-        headerBg: 'bg-[#FEF9EE]/95 backdrop-blur-md border-b-2 border-slate-950 text-slate-950',
-        cardBg: 'bg-white border-2 border-slate-950 text-slate-950 shadow-[0_2px_10px_rgba(0,0,0,0.06)]',
-        subtleBg: 'bg-amber-100/80 border-2 border-slate-950 text-slate-950',
-        mutedText: 'text-slate-800',
-        accentBtn: 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF] border-2 border-slate-950',
-        secondaryBtn: 'bg-white border-2 border-slate-950 text-slate-950 hover:bg-amber-50',
-        activePill: 'bg-[#1D4ED8] text-white border-2 border-slate-950',
-        inactivePill: 'bg-white text-slate-950 border-2 border-slate-950 hover:bg-amber-50',
-        navBg: 'bg-[#FEF9EE]/95 backdrop-blur-md border-t-2 border-slate-950 text-slate-950',
-        accentText: 'text-[#1D4ED8]',
-        emeraldText: 'text-[#059669]',
-        emeraldBadge: 'bg-emerald-200 border-2 border-slate-950 text-slate-950',
-        amberCard: 'bg-amber-100 border-2 border-slate-950 text-slate-950',
-        divider: 'border-slate-950/20',
-        inputBg: 'bg-white border-2 border-slate-950 text-slate-950 placeholder:text-slate-600',
-        modalBg: 'bg-[#FEF9EE] border-2 border-slate-950 text-slate-950',
-        warnBg: 'bg-sky-100 border-2 border-slate-950 text-slate-950',
-      };
+    if (screenMode === 'dark') { /* solar olib tashlandi */ };
     }
     if (screenMode === 'dark') {
       return {
@@ -8772,7 +8752,7 @@ export default function App() {
         className={`relative rounded-2xl overflow-hidden border ${
           screenMode === 'dark'
             ? 'bg-gradient-to-br from-[#0F1B35] via-[#132347] to-[#0B1426] border-slate-700/80'
-            : screenMode === 'solar'
+            : false
               ? 'bg-amber-50 border-2 border-slate-950'
               : 'bg-gradient-to-br from-blue-50 via-indigo-50/70 to-emerald-50/60 border-stone-200/90'
         }`}
@@ -9415,13 +9395,13 @@ export default function App() {
             <button
               type="button"
               onClick={() =>
-                setScreenMode((m) => (m === 'light' ? 'solar' : m === 'solar' ? 'dark' : 'light'))
+                setScreenMode((m) => (m === 'light' ? 'dark' : 'light'))
               }
               aria-label={UI_TEXT.screenModes.label[lang]}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold min-h-[36px] whitespace-nowrap cursor-pointer ${theme.secondaryBtn}`}
             >
               {screenMode === 'light' && <Sun className="h-3.5 w-3.5" />}
-              {screenMode === 'solar' && <Contrast className="h-3.5 w-3.5" />}
+              
               {screenMode === 'dark' && <Moon className="h-3.5 w-3.5" />}
               <span className="hidden sm:inline">{UI_TEXT.screenModes[screenMode][lang]}</span>
             </button>
@@ -14921,7 +14901,7 @@ export default function App() {
               className={`sticky bottom-0 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 px-5 sm:px-6 py-3 border-t backdrop-blur-md flex items-center gap-2 ${
                 screenMode === 'dark'
                   ? 'bg-[#10182C]/92 border-slate-800'
-                  : screenMode === 'solar'
+                  : false
                     ? 'bg-[#FEF9EE]/95 border-slate-950'
                     : 'bg-[#FAF8F5]/92 border-stone-200/80'
               }`}
@@ -15849,7 +15829,7 @@ export default function App() {
                       }`}
                     >
                       {mode === 'light' && <Sun className="h-3.5 w-3.5" />}
-                      {mode === 'solar' && <Contrast className="h-3.5 w-3.5" />}
+                      
                       {mode === 'dark' && <Moon className="h-3.5 w-3.5" />}
                       <span>{UI_TEXT.screenModes[mode][lang]}</span>
                     </button>
@@ -18129,7 +18109,7 @@ if (typeof window !== 'undefined') {
 if (typeof window !== 'undefined') {
   (window as unknown as Record<string, unknown>).__MK_STEP3_PATCH__ = {
     maxImages: MAX_LISTING_IMAGES,
-    regions: UZBEKISTAN_REGIONS,
+    regions: MK_REGIONS,
     giftOptions: GIFT_OPTIONS,
     postalCodeOptional: true,
     formMessages: FORM_MESSAGES,
@@ -18153,7 +18133,7 @@ if (typeof window !== 'undefined') {
 export const MK_RUNTIME_META = {
   rulesCount: Object.keys(ROLE_RULES).length,
   verificationRulesCount: VERIFICATION_REQUIREMENTS.length,
-  regionsCount: UZBEKISTAN_REGIONS.length,
+  regionsCount: MK_REGIONS.length,
   giftOptionsCount: GIFT_OPTIONS.length,
   maxImages: MAX_LISTING_IMAGES,
   formMessages: FORM_MESSAGES,
