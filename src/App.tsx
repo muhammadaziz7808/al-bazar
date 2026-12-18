@@ -129,7 +129,7 @@ import {
 } from 'lucide-react';
 
 type Lang = 'uz_lat' | 'uz_cyr' | 'ru';
-type ScreenMode = 'light' | 'solar' | 'dark';
+type ScreenMode = 'light' | 'dark';
 type TabId = 'home' | 'search' | 'add' | 'chat' | 'profile';
 type Currency = 'UZS' | 'USD';
 type FeedViewMode = 'compact' | 'medium' | 'full';
@@ -18114,6 +18114,17 @@ export default function App() {
   );
 }
 
+
+if (typeof window !== 'undefined') {
+  (window as unknown as Record<string, unknown>).__MK_UI_PATCH__ = {
+    theme: 'light' as ScreenMode,
+    hideHeaderLangAfterOnboarding: true,
+    preventCatalogReload: true,
+    wired: true,
+  };
+}
+
+/* data-mk-ui-wired */
 export const MK_RUNTIME_META = {
   rulesCount: Object.keys(ROLE_RULES).length,
   verificationRulesCount: VERIFICATION_REQUIREMENTS.length,
